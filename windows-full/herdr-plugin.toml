@@ -113,7 +113,7 @@ description = "Review the focused pane's folder in plannotator-tui and send feed
 contexts = ["workspace", "pane"]
 command = ["./bin/plannotator-tui.exe", "herdr", "open"]
 
-# No default key; bind one in Herdr's config (see the README).
+# No default key; bind one in Herdr's config (see docs/keys.md).
 [[actions]]
 id = "gate"
 title = "Annotate: open here for approval"
@@ -135,7 +135,7 @@ description = "Review the focused agent's newest message in plannotator-tui, wit
 contexts = ["pane"]
 command = ["./bin/plannotator-tui.exe", "herdr", "last", "--newest"]
 
-# No default key; bind one in Herdr's config (see the README).
+# No default key; bind one in Herdr's config (see docs/keys.md).
 [[actions]]
 id = "terminal"
 title = "Annotate: terminal output"
