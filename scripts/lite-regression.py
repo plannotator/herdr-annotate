@@ -135,6 +135,9 @@ class Step:
     # only after the exit has been observed and the output drained, so a slow runner cannot
     # snapshot the frame before the terminal is restored.
     exits: bool = False
+    # Text the step ends by showing. The screen is captured only once it is there, for a step
+    # that writes files before it redraws and so can be quiet for a while on a slow runner.
+    shows: str | None = None
 
 
 @dataclass
@@ -842,6 +845,9 @@ class Harness:
             self.goldens.coverage.update(step.coverage)
             if step.process_signal is None:
                 session.send(step.data)
+                if step.shows is not None:
+                    session.wait_for(step.shows)
+                    session.drain()
                 if step.exits:
                     session.wait_exit()
             else:
@@ -1491,7 +1497,12 @@ def run_screen_and_store_layer(harness: Harness) -> Path:
         Step("archives-D-ignored", b"D", ("manager:archives:D",)),
         Step("archives-delete-confirm", b"d", ("manager:archives:d",)),
         Step("archives-delete-cancel", b"\x1b", ("manager:archives:Esc",)),
-        Step("archives-restore", b"u", ("manager:archives:u",)),
+        Step(
+            "archives-restore",
+            b"u",
+            ("manager:archives:u",),
+            shows="annotations restored.",
+        ),
         Step("archives-delete-confirm-again", b"d", ("manager:archives:d",)),
         Step("archives-delete", b"d", ("manager:archives:d",)),
         Step("archives-to-active", b"\t", ("manager:archives:Tab",)),
